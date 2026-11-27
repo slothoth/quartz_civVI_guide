@@ -1,5 +1,5 @@
 ---
-title: Slothoth's Civ VI Modding Guide
+title: Slothoth's Civ VII Modding Guide
 ---
 This is a one-stop shop guide for how to Mod in Civ VII. It will collate together tutorials, links, resources and external guides.
 - [[Preamble]]
