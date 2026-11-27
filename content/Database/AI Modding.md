@@ -2,7 +2,7 @@
 Most all AI behaviour is organised by being connected to an Agenda. A AI player can be given an agenda in *HistoricalAgendas*, and additional agendas also distributed randomly at the start of the game. Agenda can link modifiers, affect how much the AI values things, known as Biases, and even have associated Behaviours, which specify actions to take, like marshalling forces to clear a barbarian camp, or siege a city.
 # Diplomacy Modifiers
 
-Diplomacy modifiers are an odd thing, and behave quite differently than other modifiers. Here is an example from my own mod, where I have a Lua system checking the "morality" of a given player, by assigning a Plot Property to my capital (see the [[Modifier Bridging]] section for more detail). Players with opposite moralities dislike eachother, and this section implements a player with the Evil stance will dislike players with the Good stance.
+Diplomacy modifiers are an odd thing, and behave quite differently than other modifiers. Here is an example from my own mod, where I have a Lua system checking the "morality" of a given player, by assigning a Plot Property to my capital (see the [[Modifier Bridging (WIP_)]] section for more detail). Players with opposite moralities dislike eachother, and this section implements a player with the Evil stance will dislike players with the Good stance.
 
 ```sql
 INSERT INTO TraitModifiers(TraitType, ModifierId) VALUES  

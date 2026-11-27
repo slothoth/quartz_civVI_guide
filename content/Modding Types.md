@@ -1,0 +1,1 @@
+There are different types of mods you can make. If you want to do mods that are gameplay changing, thats where Database mods come in.

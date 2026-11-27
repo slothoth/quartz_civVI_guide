@@ -1,8 +1,9 @@
 ---
 title: Slothoth's Civ VI Modding Guide
 ---
-This is a one-stop shop guide for how to Mod in Civ VI. It will collate together tutorials, links, resources and external guides.
+This is a one-stop shop guide for how to Mod in Civ VII. It will collate together tutorials, links, resources and external guides.
 - [[Preamble]]
+- [[Modding Types]]
 # Database
 - [[Hello World. The Simplest Mod]]
 - [[Game Table Data]]
@@ -14,12 +15,12 @@ This is a one-stop shop guide for how to Mod in Civ VI. It will collate together
 - [[Glossary]]
 - [[Appendix of Tables]]
 # Lua 
-- [[An Introduction to Lua]]
-- [[Modifier Bridging]]
-- [[Lua Context Bridging]]
+- [[An Introduction to Javascript]]
+- [[Modifier Bridging (WIP_)]]
+- [[Context Bridging.]]
 - [[User Interface Mod]]
 # Art
-- Brief on kinds of art (textures etc)
+- [[Art and Artdefs]]
 - Artdef mapping and remapping
 	- Unit Bins
 	- Debugging artdefs live (reload artdef Units)
@@ -47,3 +48,4 @@ This is a one-stop shop guide for how to Mod in Civ VI. It will collate together
 - [[Firetuner]]
 - [[AppOptions.txt]]
 - [[Documentation]]
+- [[ModBuddy]]

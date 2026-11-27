@@ -8,7 +8,7 @@ Of interest is values under \[Debug\]:
 ;Enable FireTuner.
 EnableTuner 1
 ```
-Having this entry lets you connect [[Firetuner]] to the game.
+Having this entry lets you connect [[Firetuner]] to the game. which is like a debug console that can load UI, for cheat panel like effects.
 # Debug Menu
 ```
 ;Enable Debug menu.

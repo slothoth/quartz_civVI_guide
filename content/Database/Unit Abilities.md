@@ -1,62 +1,115 @@
-Unit abilities are a bit of a pain to set up, so here is a quick explainer. Note: an ability here doesn't refer to an active, it refers to an effect the unit has. For example, the Aztec Eagle Warrior being able to capture units is an ability.
+Unit abilities are a bit of a pain to set up, so here is a quick explainer. Abilities encompass all kinds of passives as well as actives, so the Hulche being able to shoot through Vegetated tiles is an ability, as is the Stone Trap active of the Jaguar unit.
 
-There are two main classes of Ability: permanent abilities that a type of unit always has, like the Eagle Warrior, and dynamically allocated Abilities that are activated via a modifier. First lets look at a permanent ability that makes it so settlers have 3 more movement when the player has no cities, with the details of the Modifier omitted:
+Abilities can be divided into permanent, and transient ones. For example, the Marine has the Amphibious ability at all times, so can embark and disembark without penalty, whereas a unit in the commander radius of a Commander with the Amphibious promotion will only have that ability while inside the commander radius, losing it and gaining it as it moves in and out.
 
-```sql
-INSERT INTO Types(Type, Kind) VALUES  
-('ABILITY_FIRST_SETTLER_SIGHT_MOVE', 'KIND_ABILITY');
+First lets look at a permanent ability, Medjay getting bonus strength when in friendly territory, and more when stationed in a city:
 
-INSERT INTO UnitAbilities(UnitAbilityType, Name, Description, Inactive, Permanent) VALUES  
-('ABILITY_FIRST_SETTLER_SIGHT_MOVE', 'LOC_NAME', 'LOC_DESC', '0', '1');
-  
-INSERT INTO UnitAbilityModifiers(UnitAbilityType, ModifierId) VALUES  
-('ABILITY_FIRST_SETTLER_SIGHT_MOVE', 'MODIFIER_3_MORE_MOVES_SETTLER');
+```xml
+<?xml version="1.0" encoding="utf-8"?>  
+<Database>  
+    <Types>
+		<Row Type="ABILITY_MEDJAY" Kind="KIND_ABILITY"/>
+	</Types>
+	<UnitAbilities>
+		<Row UnitAbilityType="ABILITY_MEDJAY" Name="LOC_ABILITY_MEDJAY_NAME" Description="LOC_ABILITY_MEDJAY_DESCRIPTION"/>
+	</UnitAbilities>
+	<UnitAbilityModifiers>
+		<Row UnitAbilityType="ABILITY_MEDJAY" ModifierId="MEDJAY_MOD_COMBAT_FRIENDLY_TERRITORY"/>  
+		<Row UnitAbilityType="ABILITY_MEDJAY" ModifierId="MEDJAY_MOD_COMBAT_URBAN_PLOT"/>
+	</UnitAbilityModifiers>
 
-INSERT INTO Tags(Tag, Vocabulary) VALUES  
-('CLASS_MY_SETTLER', 'ABILITY_CLASS');
-
-INSERT INTO TypeTags(Type, Tag) VALUES  
-('UNIT_SETTLER', 'CLASS_MY_SETTLER'),
-('ABILITY_FIRST_SETTLER_SIGHT_MOVE', 'CLASS_MY_SETTLER');
+	<Tags>  
+	    <Row Tag="UNIT_CLASS_MEDJAY" Category="UNIT_CLASS"/>
+	</Tags>
+	<TypeTags>
+		<Row Type="UNIT_MEDJAY" Tag="UNIT_CLASS_MEDJAY"/>
+		<Row Type="UNIT_MEDJAY_2" Tag="UNIT_CLASS_MEDJAY"/>
+		<Row Type="UNIT_MEDJAY_3" Tag="UNIT_CLASS_MEDJAY"/>
+	</TypeTags>
+	<UnitClass_Abilities>
+		<Row UnitAbilityType="ABILITY_MEDJAY" UnitClassType="UNIT_CLASS_MEDJAY"/>
+	</UnitClass_Abilities>
+</Database>
 ```
 
-First, an Ability is defined in *UnitAbilities*, with *Inactive* set to 0, and *Permanent* set to 1. We then attach a Modifier to that Ability in *UnitAbilityModifiers*. Then we associate the Ability and the Unit through the TypeTags system. We define a tag of category **ABILITY_CLASS**, then we associate the Unit with that Tag using TypeTags, and associate the Ability with the Tag in the same way. Settler units should now have this ability.
+> [!spoiler]- SQL Version
+>```sql
+>INSERT INTO Types(Type, Kind) VALUES  
+('ABILITY_MEDJAY', 'KIND_ABILITY');
+>
+INSERT INTO UnitClass_Abilities(UnitAbilityType, UnitClassType) VALUES
+('ABILITY_MEDJAY', 'UNIT_CLASS_MEDJAY');
+>
+INSERT INTO UnitAbilities(UnitAbilityType, Name, Description) VALUES
+('ABILITY_MEDJAY', 'LOC_ABILITY_MEDJAY_NAME', 'LOC_ABILITY_MEDJAY_DESCRIPTION');
+>
+INSERT INTO UnitAbilityModifiers(UnitAbilityType, ModifierId) VALUES
+('ABILITY_MEDJAY', 'MEDJAY_MOD_COMBAT_FRIENDLY_TERRITORY'),
+('ABILITY_MEDJAY', 'MEDJAY_MOD_COMBAT_URBAN_PLOT');
+>
+INSERT INTO Tags(Tag, Category) VALUES 
+('UNIT_CLASS_MEDJAY', 'UNIT_CLASS');
+>
+INSERT INTO TypeTags(Type, Tag) VALUES 
+('UNIT_MEDJAY', 'UNIT_CLASS_MEDJAY'),
+('UNIT_MEDJAY_2', 'UNIT_CLASS_MEDJAY'),
+('UNIT_MEDJAY_3', 'UNIT_CLASS_MEDJAY');
 
-Now lets look at a dynamically allocated ability. This is for a civ who gets a combat strength bonus on all their Recon units like scouts:
 
-```sql 
-INSERT INTO UnitAbilities(UnitAbilityType, Name, Description, Inactive, Permanent) VALUES  
-('SLTH_ABILITY_SINISTER', 'LOC_SLTH_ABILITY_SINISTER_NAME', 'LOC_SLTH_ABILITY_SINISTER_DESCRIPTION', '1', '1');  
+First, an Ability is defined in *UnitAbilities*. That row might seem to do nothing, but its defaults of  *Inactive* as 0, and *Permanent* as 1 mean this ability is inherent. We then attach a Modifier to that Ability in *UnitAbilityModifiers*. Then we associate the Ability and the Unit through the TypeTags system. We define a tag of category **UNIT_CLASS**, then we associate the Unit with that Tag using `TypeTags`, and associate the Ability with the Tag using `UnitClass_Abilities`.
 
-INSERT INTO Types(Type, Kind) VALUES
-('SLTH_ABILITY_SINISTER', 'KIND_ABILITY');
+Now lets look at a dynamically allocated ability, Amina's Bonus on Deserts and Plains. First its granted via a Modifier, on Aminas Trait.
 
-INSERT INTO TypeTags(Type, Tag) VALUES  
-('SLTH_ABILITY_SINISTER', 'CLASS_RECON');
+```xml
+<Types>
+	<Row Type="ABILITY_AMINA_CHECK_FOR_BIOME" Kind="KIND_ABILITY"/>
+</Types>
+<UnitAbilities>
+	<Row UnitAbilityType="ABILITY_AMINA_CHECK_FOR_BIOME" Inactive="true" Name="LOC_TRAIT_LEADER_AMINA_ABILITY_NAME" Description="LOC_ABILITY_AMINA_DESERT_MELEE_DESCRIPTION"/>
+</UnitAbilities>
 
-INSERT INTO UnitAbilityModifiers(UnitAbilityType, ModifierId) VALUES  
-('SLTH_ABILITY_SINISTER', 'MODIFIER_SLTH_ABILITY_SINISTER');
-
-INSERT INTO Modifiers(ModifierId, ModifierType) VALUES  
-('MODIFIER_SLTH_ABILITY_SINISTER', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH');
-
-INSERT INTO ModifierArguments(ModifierId, Name, Value) VALUES  
-('MODIFIER_SLTH_ABILITY_SINISTER', 'Amount', '5');
+<UnitAbilityModifiers>
+	<Row UnitAbilityType="ABILITY_AMINA_CHECK_FOR_BIOME" ModifierId="AMINA_MOD_CHECK_FOR_BIOME"/>
+<UnitAbilityModifiers>
 ```
 
-Note the key difference in the UnitAbilities section: Inactive and Permanent are both set to 1. The ability is now dormant on all units with typeTag entries with CLASS_RECON (omitted for clarity), and we can dynamically activate it with another modifier:
-
-```sql
-INSERT INTO TraitModifiers(TraitType, ModifierId) VALUES  
-('SLTH_TRAIT_CIVILIZATION_SVARTALFAR', 'TRAIT_SLTH_ABILITY_SINISTER');
-
-INSERT INTO Modifiers(ModifierId, ModifierType) VALUES  
-('TRAIT_SLTH_ABILITY_SINISTER', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY'); 
-
--- NB: MODIFIER_PLAYER_UNITS_GRANT_ABILITY uses COLLECTION_PLAYER_UNITS and EFFECT_GRANT_ABILITY
-  
-INSERT INTO ModifierArguments(ModifierId, Name, Value) VALUES  
-('TRAIT_SLTH_ABILITY_SINISTER', 'AbilityType', 'SLTH_ABILITY_SINISTER'); 
+```xml
+<?xml version="1.0" encoding="utf-8"?>  
+<GameEffects xmlns="GameEffects">
+	<Modifier id="AMINA_LEAD_MOD_CHECK_FOR_BIOME" collection="COLLECTION_PLAYER_UNITS" effect="EFFECT_UNIT_ADJUST_ABILITY">  
+	    <Argument name="AbilityType">ABILITY_AMINA_CHECK_FOR_BIOME</Argument>  
+	</Modifier>
+</GameEffects>
 ```
+Its the Inactive=true that is letting it switch on and off.
 
-Many modders fall into the pitfall of not including typetag association. There are useful existing Ability_Classes implemented by Firaxis you can piggyback off of, such as **CLASS_LANDCIVILIAN** or **CLASS_RELIGIOUS**. An interesting one is **CLASS_ALL_UNITS**, which applies to every unit, without TypeTag entries.
+There are also ChargedAbilities, but they are sort of weird, and the actions that they allow are hardcoded. For example, the Jaguar stone trap:
+```xml
+<Types>
+	<Row Type="ABILITY_STONE_TRAP" Kind="KIND_ABILITY"/>
+</Types>
+
+<UnitAbilityModifiers>
+	<Row UnitAbilityType="ABILITY_STONE_TRAP" ModifierId="JAGUAR_SLAYER_MOD_GRANT_ABILITY_CHARGE"/>
+</UnitAbilityModifiers>
+
+<UnitAbilities>
+	<Row UnitAbilityType="ABILITY_STONE_TRAP" Name="LOC_ABILITY_STONE_TRAP_NAME" Description="LOC_ABILITY_STONE_TRAP_DESCRIPTION"/>
+</UnitAbilities>
+
+<ChargedUnitAbilities>  
+    <Row UnitAbilityType="CHARGED_ABILITY_STONE_TRAP" RechargeTurns="5"/>  
+</ChargedUnitAbilities>
+
+```
+ Theres nothing that actually connects the name `CHARGED_ABILITY_STONE_TRAP` to `ABILITY_STONE_TRAP` or to `UNITCOMMAND_STONE_TRAP`, its justs the name. So the only way you could have a unit with the stone trap active is to have them share ABILITY_STONE_TRAP. This means that you couldnt have one in the same age as the Jaguar warrior that had a stone trap with a shorter recharge time, since its shared.
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>  
+<GameEffects xmlns="GameEffects">
+	<Modifier id="JAGUAR_SLAYER_MOD_GRANT_ABILITY_CHARGE" collection="COLLECTION_OWNER" effect="EFFECT_GRANT_UNIT_ABILITY_CHARGE" permanent="true">  
+	    <Argument name="ChargedAbilityType">CHARGED_ABILITY_STONE_TRAP</Argument>  
+	    <Argument name="Amount">1</Argument>  
+	</Modifier>
+</GameEffects>
+```

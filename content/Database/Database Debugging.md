@@ -4,11 +4,9 @@ If you want to skip the tutorial, you can follow this flowchart:
 When modding, you will often make mistakes when writing your code. Part of the development process is being able to interpret the logs the game spits out to understand why it is has failed. There are two relevant files that the game creates when you load into a game, Database.log and Modding.log. 
 
 These are located in your logging folder, which should be replacing USERNAME with your username:
-> C:/Users/$USERNAME$/Documents/my games/Sid Meier's Civilization VI/Mods
+> C:/Users/$USERNAME$/Documents/my games/Sid Meier's Civilization VII/Mods
  and on MacOS at:
-  >/Users/$USERNAME$/Library/Application Support/Sid Meier's Civilization VI/Firaxis Games/Sid Meier's Civilization VI/Logs/Modding.log
-
-A note: There was an old location where these files used to be logged. If you are finding that the logs are not updating, when you close and reopen the game, you are likely looking at the old logging files.
+  >/Users/$USERNAME$/Library/Application Support/Sid Meier's Civilization VII/Firaxis Games/Sid Meier's Civilization VI/Logs/Modding.log
 
 
 Modding.log details all of the mods that are set to be loaded, and then logs all of the files in order of execution. If one fails, it will error, allowing you to know which file is the problem. Modding.log is a huge file, as it needs to specify all the DLC and all the files, so its something you should be text searching. Heres an excerpt from our modded example [[Hello World. The Simplest Mod]], specifying what Actions, like this_is_just_cosmetic are being applied.

@@ -1,0 +1,1 @@
+This will detail all the content needed to implement a civ. It will include database parts, as well as art.

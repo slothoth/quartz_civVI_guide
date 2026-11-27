@@ -1,6 +1,15 @@
-A User Interface consists of two things: an Interface XML file that defines UI elements and Lua UI file to orchestrate their usage.
+A User Interface mod will add, or change an existing UI element. An important caveat when editing UI elements is that Firaxis' Javascript can be divided into two types, ui and ui-next. Most of the time these will be separate folders when looking in the game files. Ui is far more moddable, and you can use most design patterns to easily inject your own code. ui-next is far less palatable, as it uses a Solid-JS approach, that is both not very readable. The basic unit of a javascript UI element is a file.js. You can also have a .html file for organising and specifying UI element constants, like sizes, organisation of dividing elements (divs) and many other specifications. You can also use a .css file, which allows you to define a style, which you can re-use in multiple UI elements. When modding existing screens, things dont line up so neatly, so modders will just define HTML 'inline', meaning in the javascript file. The javascript runtime used is Coherent gameface, which comes with its own documentation. It also has a Chrome Devtools like debug console, which can be accessed on a chrome browser, with a setup in AppOptions.txt. This can do useful stuff like locate what element of a screen is being served by which part, and even edit JS.
 
-Gameplay Lua modding is a lot "purer" than UI modding, meaning theres a lot more time worrying about things other than Lua while doing it. The User Interface has lots of existing file and interfaces that one might need to attach to, and understanding the basic UI hierarchy can help in understanding how to then add new UI elements. For example, say you wanted a new button at the top left, like how the Global Warming button is, as is done for Sukritact's Global Relations Panel. The panel itself can be whole cloth, and completely controlled by you, the modder, but that Stack of buttons needs to be controlled by other modders and by Firaxis as well. Say i overrode the file that controlled it, using mostly Firaxis code but adding a small extra bit for my button. That would work fine in vacuum. But some other modder had the same idea, and we both did that, and now a user can only ever use one of our two mods.
+[[DevTools Setup]]
+
+
+Example of top bar button adding and basic screen.
+
+Prototype patch
+
+MutationObserver.
+
+
 
 There are solutions to this problem, depending on exactly how its laid out. Lets go through some design patterns:
 
