@@ -1,5 +1,3 @@
-Sadly this is not currently possible in VII. I will still document it, as hopefully Firaxis will update it so it is. The reason being, there is currently no way to set a Property on a plot seemingly. Properties do exist, and are used in the game in Modifiers, like the old dedications for +2 science per codex slotted in the previous age. The following is listed from my guide to Lua modifier bridging from VI.
-
 Sometimes, you want to implement an Effect that makes sense in being a Modifier, but the requirement isn't possible to do in the Requirements system. So in this case, we want to implement our Requirement via Lua, and the effect via the Modifiers system. This is where bridging the gap between the Modifier system and Lua is useful. There are technically multiple ways of doing this, but practically, there is a "correct" way, using Plot Properties.
 
 Here is an example of a modifier that allows any player to build a certain project based on an on-off switch from Lua. On the Database side, we set this up:
